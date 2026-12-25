@@ -73,156 +73,142 @@ footer .handle{color:var(--ink);font-weight:900}
 <div class="checker bottom"></div>
 <div class="toast" id="toast"></div>
 <script>
-// 매일 이 데이터만 교체하면 됩니다. (2026-12-25 크리스마스호)
-const ISSUE_DATE = "2026.12.25";
-const ISSUE_TAG = {ko:"크리스마스",zh:"圣诞节",ja:"クリスマス",en:"Christmas"};
+// 매일 이 데이터만 교체하면 됩니다. (2026-12-26 토요일호)
+const ISSUE_DATE = "2026.12.26";
+const ISSUE_TAG = {ko:"토요일",zh:"周六",ja:"土曜日",en:"Saturday"};
 const PLACES = [
  {
-  "ko": "몬치치 해피 윈터 팝업",
-  "zh": "Monchhichi Happy Winter(몬치치 해피 윈터)",
-  "ja": "モンチッチ ハッピーウィンター(몬치치 해피 윈터)",
-  "en": "Monchhichi Happy Winter(몬치치 해피 윈터)",
-  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
+  "ko": "러브라이브 15주년 전시",
+  "zh": "Love Live!15周年展（러브라이브 전시）",
+  "ja": "ラブライブ！15周年展示（러브라이브 전시）",
+  "en": "Love Live! 15th Exhibition (러브라이브 전시)",
+  "addr": "서울 성동구 아차산로11가길 6 어브 스튜디오"
  },
  {
-  "ko": "피더린 블루 팝업",
-  "zh": "PYDERIN Blue(피더린 블루)",
-  "ja": "PYDERINブルー(피더린 블루)",
-  "en": "PYDERIN Blue(피더린 블루)",
-  "addr": "서울 성동구 연무장길 60 혼약국"
+  "ko": "성수 윈터 뷰티 트립 × 토리든",
+  "zh": "Beauty Trip×Torriden（뷰티 트립×토리든）",
+  "ja": "ビューティートリップ×Torriden（뷰티 트립×토리든）",
+  "en": "Beauty Trip × Torriden (뷰티 트립×토리든)",
+  "addr": "서울 성동구 성수이로7가길 일대"
  },
  {
-  "ko": "무싱사 노래방 인증 이벤트",
-  "zh": "Musinsa K歌活动(무싱사 노래방)",
-  "ja": "ムシンサ カラオケイベント(무싱사 노래방)",
-  "en": "Musinsa Karaoke Event(무싱사 노래방)",
-  "addr": "서울 성동구 성수이로 62 무신사 메가스토어 성수 B1"
- },
- {
-  "ko": "예수님 생일카페",
-  "zh": "耶稣生日咖啡(예수님 생일카페)",
-  "ja": "イエス様バースデーカフェ(예수님 생일카페)",
-  "en": "Jesus Birthday Café(예수님 생일카페)",
-  "addr": "서울 성동구 아차산로5길 24-14 동원아이피"
- },
- {
-  "ko": "응메네코 베이커리",
-  "zh": "Unmeneko面包(응메네코 베이커리)",
-  "ja": "ウンメネコベーカリー(응메네코 베이커리)",
-  "en": "Unmeneko Bakery(응메네코 베이커리)",
-  "addr": "서울 성동구 연무장길 29-9 캣앤에프 1F"
- },
- {
-  "ko": "루미뚱이 메리머드 크리스마스",
-  "zh": "Rumi&Ddungi(루미뚱이)",
-  "ja": "ルミ＆トゥンイ(루미뚱이)",
-  "en": "Rumi & Ddungi(루미뚱이)",
-  "addr": "서울 성동구 연무장길 106"
- },
- {
-  "ko": "플라워 인 디 애쉬스",
-  "zh": "FLOWER IN THE ASHES(플라워 인 디 애쉬스)",
-  "ja": "FLOWER IN THE ASHES(플라워 인 디 애쉬스)",
-  "en": "FLOWER IN THE ASHES(플라워 인 디 애쉬스)",
+  "ko": "셀레스하우스 My Little Gem World",
+  "zh": "SELES HOUSE（셀레스하우스）",
+  "ja": "SELES HOUSE（셀레스하우스）",
+  "en": "SELES HOUSE (셀레스하우스)",
   "addr": "서울 성동구 성수이로 97 무신사 엠프티 성수"
  },
  {
-  "ko": "닌텐도 럭키박스",
-  "zh": "任天堂幸运盒(닌텐도 럭키박스)",
-  "ja": "任天堂ラッキーボックス(닌텐도 럭키박스)",
-  "en": "Nintendo Lucky Box(닌텐도 럭키박스)",
-  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 5F"
+  "ko": "닥터톤즈 Christmas in TONES",
+  "zh": "Dr. Tones（닥터톤즈）",
+  "ja": "Dr. Tones（닥터톤즈）",
+  "en": "Dr. Tones (닥터톤즈)",
+  "addr": "서울 성동구 연무장길 97"
  },
  {
-  "ko": "T팩토리 오너먼트",
-  "zh": "T Factory挂饰(T팩토리 오너먼트)",
-  "ja": "Tファクトリー オーナメント(T팩토리 오너먼트)",
-  "en": "T Factory Ornaments(T팩토리 오너먼트)",
-  "addr": "서울 성동구 연무장1길 7-1 T팩토리 성수"
+  "ko": "디아더스테이지 × 리센느",
+  "zh": "香水快闪×RESCENE（디아더스테이지）",
+  "ja": "ジ・アザーステージ×RESCENE（디아더스테이지）",
+  "en": "The Other Stage × RESCENE (디아더스테이지)",
+  "addr": "서울 성동구 연무장길 73 플레이엑스스튜디오"
+ },
+ {
+  "ko": "소담상회 홀리데이 마켓",
+  "zh": "Sodam Sanghoe（소담상회）",
+  "ja": "ソダムサンフェ（소담상회）",
+  "en": "Sodam Sanghoe (소담상회)",
+  "addr": "서울 성동구 아차산로 104 3F"
+ },
+ {
+  "ko": "올리브영 어워즈 트렌드팟",
+  "zh": "Olive Young Trend Pot（올리브영 트렌드팟）",
+  "ja": "オリーブヤング トレンドポット（올리브영 트렌드팟）",
+  "en": "Olive Young Trend Pot (올리브영 트렌드팟)",
+  "addr": "서울 성동구 연무장7길 13 올리브영N 성수"
+ },
+ {
+  "ko": "피더린 블루 팝업",
+  "zh": "PYDERIN Blue（피더린 블루）",
+  "ja": "PYDERINブルー（피더린 블루）",
+  "en": "PYDERIN Blue (피더린 블루)",
+  "addr": "서울 성동구 연무장길 60 혼약국"
+ },
+ {
+  "ko": "몬치치 해피 윈터 팝업",
+  "zh": "Monchhichi（몬치치）",
+  "ja": "モンチッチ（몬치치）",
+  "en": "Monchhichi Happy Winter (몬치치)",
+  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
  },
  {
   "ko": "해리포터 호그와트 특별전",
-  "zh": "哈利波特特展(해리포터 호그와트 특별전)",
-  "ja": "ハリー・ポッター特別展(해리포터 호그와트 특별전)",
-  "en": "Harry Potter Exhibition(해리포터 호그와트 특별전)",
+  "zh": "哈利波特特展（해리포터 특별전）",
+  "ja": "ハリー・ポッター特別展（해리포터 특별전）",
+  "en": "Harry Potter Exhibition (해리포터 특별전)",
   "addr": "서울 성동구 서울숲2길 32-14 갤러리아포레 B2 더서울라이티움"
  },
  {
   "ko": "렌즈미 어워즈 팝업",
-  "zh": "LENS ME大赏(렌즈미 어워즈)",
-  "ja": "レンズミ アワード(렌즈미 어워즈)",
-  "en": "LENS ME Awards(렌즈미 어워즈)",
+  "zh": "LENS ME（렌즈미）",
+  "ja": "レンズミ（렌즈미）",
+  "en": "LENS ME (렌즈미)",
   "addr": "서울 성동구 연무장길 16-2 렌즈미 성수점 1F"
  },
  {
-  "ko": "디아더스테이지 × 리센느",
-  "zh": "香水快闪 × RESCENE(디아더스테이지 × 리센느)",
-  "ja": "ジ・アザーステージ × RESCENE(디아더스테이지 × 리센느)",
-  "en": "The Other Stage × RESCENE(디아더스테이지 × 리센느)",
-  "addr": "서울 성동구 연무장길 73 플레이엑스스튜디오"
- },
- {
   "ko": "디즈니 스타라이트 빌리지",
-  "zh": "迪士尼Village(디즈니 빌리지)",
-  "ja": "ディズニー・ビレッジ(디즈니 빌리지)",
-  "en": "Disney Village(디즈니 빌리지)",
+  "zh": "迪士尼Village（디즈니 빌리지）",
+  "ja": "ディズニー・ビレッジ（디즈니 빌리지）",
+  "en": "Disney Starlight Village (디즈니 빌리지)",
   "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
  },
  {
-  "ko": "소담상회 홀리데이 마켓",
-  "zh": "Sodam Sanghoe(소담상회)",
-  "ja": "ソダムサンフェ(소담상회)",
-  "en": "Sodam Sanghoe(소담상회)",
-  "addr": "서울 성동구 아차산로 104 3F"
- },
- {
-  "ko": "언더스탠드에비뉴 아트페어",
-  "zh": "Understand Avenue(언더스탠드에비뉴)",
-  "ja": "アンダースタンドアベニュー(언더스탠드에비뉴)",
-  "en": "Understand Avenue(언더스탠드에비뉴)",
-  "addr": "서울 성동구 왕십리로 63 언더스탠드에비뉴"
+  "ko": "알레프 사진전 LOOSE LANDSCAPES",
+  "zh": "ALEF摄影展（알레프 사진전）",
+  "ja": "ALEF写真展（알레프 사진전）",
+  "en": "ALEF Photo Exhibition (알레프 사진전)",
+  "addr": "서울 성동구 연무장17길 10 LCDC SEOUL 1F C동"
  },
  {
   "ko": "온그리디언츠 딸기하우스",
-  "zh": "Ongredients(온그리디언츠)",
-  "ja": "オングリディエンツ(온그리디언츠)",
-  "en": "Ongredients(온그리디언츠)",
+  "zh": "Ongredients（온그리디언츠）",
+  "ja": "オングリディエンツ（온그리디언츠）",
+  "en": "Ongredients (온그리디언츠)",
   "addr": "서울 성동구 연무장길 65 LECT 성수"
  },
  {
   "ko": "러퓸 더 기프트 호텔",
-  "zh": "LUVFUME(러퓸)",
-  "ja": "LUVFUME(러퓸)",
-  "en": "LUVFUME(러퓸)",
+  "zh": "LUVFUME（러퓸）",
+  "ja": "LUVFUME（러퓸）",
+  "en": "LUVFUME (러퓸)",
   "addr": "서울 성동구 연무장길 35 STAGE35 성수"
  },
  {
   "ko": "이구어퍼스트로피 × 태극당",
-  "zh": "29Apostrophe × 太极堂(이구어퍼스트로피 × 태극당)",
-  "ja": "29Apostrophe × テグクダン(이구어퍼스트로피 × 태극당)",
-  "en": "29Apostrophe × Taegukdang(이구어퍼스트로피 × 태극당)",
+  "zh": "29Apostrophe×太极堂（이구×태극당）",
+  "ja": "29Apostrophe×テグクダン（이구×태극당）",
+  "en": "29Apostrophe × Taegukdang (이구×태극당)",
   "addr": "서울 성동구 연무장길 87 무신사 뷰티 성수"
  },
  {
+  "ko": "모노샵 가챠",
+  "zh": "Mono Shop扭蛋（모노샵 가챠）",
+  "ja": "モノショップ ガチャ（모노샵 가챠）",
+  "en": "Mono Shop Gacha (모노샵 가챠)",
+  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 3F 모노샵"
+ },
+ {
   "ko": "산엑스 스토어 성수점",
-  "zh": "San-X(산엑스)",
-  "ja": "サンエックス(산엑스)",
-  "en": "San-X Store(산엑스)",
+  "zh": "San-X（산엑스）",
+  "ja": "サンエックス（산엑스）",
+  "en": "San-X (산엑스)",
   "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 4F"
  },
  {
   "ko": "팝콘D스퀘어 스탬프 랠리",
-  "zh": "Popcon集章(팝콘 스탬프 랠리)",
-  "ja": "ポップコン スタンプラリー(팝콘 스탬프 랠리)",
-  "en": "Popcon Stamp Rally(팝콘 스탬프 랠리)",
+  "zh": "Popcon集章（팝콘 스탬프 랠리）",
+  "ja": "ポップコン集章ラリー（팝콘 스탬프 랠리）",
+  "en": "Popcon Stamp Rally (팝콘 스탬프 랠리)",
   "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수"
- },
- {
-  "ko": "모노샵 가챠",
-  "zh": "Mono Shop扭蛋(모노샵 가챠)",
-  "ja": "モノショップ ガチャ(모노샵 가챠)",
-  "en": "Mono Shop Gacha(모노샵 가챠)",
-  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 3F 모노샵"
  }
 ];
 const UI = {
