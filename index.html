@@ -1,26 +1,81 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>성수 오늘 — 오늘 팝업 주소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#fff5f8;color:#111}
-header{padding:22px 18px 10px}h1{margin:0;font-size:28px;font-weight:900;letter-spacing:-.5px}
-.date{font-weight:800;color:#ff2e88;margin-top:4px}.sub{color:#555;font-size:14px;margin-top:6px}
-.tabs{display:flex;gap:8px;padding:12px 18px;position:sticky;top:0;background:#fff5f8;z-index:2}
-.tab{flex:1;padding:10px 0;border:2px solid #111;border-radius:999px;background:#fff;font-weight:800;font-size:15px;cursor:pointer}
-.tab.on{background:#111;color:#fff}
-main{padding:4px 18px 36px;display:grid;gap:12px}
-.card{background:#fff;border:2px solid #111;border-radius:16px;padding:14px;box-shadow:4px 4px 0 #ffd3e4}
-.name{font-weight:900;font-size:17px}.addr{color:#444;font-size:14px;margin:5px 0 12px;word-break:keep-all}
-.btns{display:flex;gap:7px}.btns a,.btns button{flex:1;text-align:center;padding:10px 0;border-radius:10px;border:1.5px solid #111;background:#fff;color:#111;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer}
-.btns .copy{background:#ff2e88;color:#fff;border-color:#ff2e88}
-footer{text-align:center;color:#888;font-size:12px;padding:0 18px 30px}
+:root{--ink:#141414;--pink:#ffd3e4;--pink-soft:#fff0f6;--pink-hot:#ff5c9e;--paper:#fffafc;--naver:#03c75a;--kakao:#fee500;--google:#1a73e8;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','PingFang SC','Hiragino Sans',sans-serif;background:var(--pink-soft);color:var(--ink)}
+.checker{height:18px;background:conic-gradient(var(--ink) 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0);background-size:18px 18px}
+.checker.bottom{margin-top:28px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 40px}
+header{padding:26px 2px 6px;position:relative}
+.brand{font-size:15px;font-weight:800;letter-spacing:-.01em}.brand .handle{color:var(--pink-hot)}
+.date{position:absolute;top:22px;right:2px;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);transform:rotate(2deg);font-size:15px;font-weight:800;letter-spacing:.02em;padding:4px 12px}
+h1{margin:10px 0 0;font-size:clamp(34px,9vw,46px);font-weight:900;line-height:1.08;letter-spacing:-.03em}
+h1 .hl{background:linear-gradient(transparent 58%,var(--pink) 58%);padding:0 2px}
+.sub{font-size:15.5px;font-weight:600;color:#3d3d3d;line-height:1.55;margin-top:12px}
+.stickers{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sticker{font-size:13px;font-weight:800;padding:5px 11px;border:2px solid var(--ink);border-radius:999px}
+.sticker.hot{background:var(--pink-hot);color:#fff;transform:rotate(-2deg)}
+.sticker.pink{background:var(--pink);color:var(--ink);transform:rotate(1.5deg)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:6px;margin-top:20px}
+.tab{background:transparent;border:none;border-radius:11px;min-height:44px;font-size:14.5px;font-weight:800;color:#6b5d63;white-space:nowrap;cursor:pointer;font-family:inherit;transition:.12s}
+.tab.on{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:3px solid var(--pink-hot);outline-offset:2px}
+.tools{position:sticky;top:0;padding:18px 0 12px;background:linear-gradient(var(--pink-soft) 82%,transparent);z-index:2}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:0 14px}
+.search input{flex:1;border:none;outline:none;background:transparent;font-size:16px;font-weight:600;min-height:50px;font-family:inherit;color:var(--ink)}
+.search input::placeholder{color:#9a8f94}
+.count{font-size:13.5px;font-weight:700;color:#6b5d63;margin:12px 2px 0}
+.list{display:grid;gap:14px;margin-top:10px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:16px 16px 14px;box-shadow:5px 5px 0 var(--pink)}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.name{font-size:18.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;margin-top:3px;word-break:keep-all}
+.addr{margin:9px 0 0 44px;font-size:15px;font-weight:600;color:#333;line-height:1.5;user-select:text}
+.btns{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:6px;margin:14px 0 0 44px}
+.btns a,.btns button{display:flex;align-items:center;justify-content:center;gap:5px;border:2px solid var(--ink);border-radius:13px;min-height:46px;font-size:14px;font-weight:800;letter-spacing:-.01em;text-decoration:none;cursor:pointer;font-family:inherit;color:var(--ink);background:#fff}
+.btns a:active,.btns button:active{transform:translate(2px,2px)}
+.btns .copy{background:var(--ink);color:#fff}
+.btns .copy.done{background:var(--pink-hot)}
+.btns .naver{background:var(--naver);color:#fff}
+.btns .kakao{background:var(--kakao);color:var(--ink)}
+.btns .google{background:var(--google);color:#fff}
+.all-copy{width:100%;min-height:54px;margin-top:22px;background:var(--pink-hot);color:#fff;font-size:16px;font-weight:900;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;font-family:inherit}
+.all-copy:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.empty{text-align:center;font-size:16px;font-weight:800;color:#6b5d63;padding:44px 16px}
+footer{margin-top:30px;text-align:center;font-size:14px;font-weight:700;color:#6b5d63;line-height:1.6}
+footer .handle{color:var(--ink);font-weight:900}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;font-size:14.5px;font-weight:800;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.18s;z-index:5}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(min-width:900px){.wrap{max-width:920px}.list{grid-template-columns:1fr 1fr}.tabs,.tools{max-width:560px}}
+@media(max-width:560px){.btns{margin-left:0;gap:4px}.btns a,.btns button{font-size:13.5px}}
+@media(max-width:380px){.addr{margin-left:0}.btns a,.btns button{font-size:12.5px}.copy svg{display:none}.tab{font-size:13.5px}}
 </style></head><body>
-<header><h1>성수 오늘</h1><div class="date" id="date"></div><div class="sub" id="sub"></div></header>
-<nav class="tabs" id="tabs"></nav><main id="list"></main>
-<footer>@seongsutoday · Seongsu Today</footer>
+<div class="checker"></div>
+<div class="wrap">
+<header>
+<div class="brand">성수 오늘 <span class="handle">@seongsutoday</span></div>
+<div class="date" id="date"></div>
+<h1 id="title"></h1>
+<div class="sub" id="sub"></div>
+<div class="stickers"><span class="sticker hot" id="sticker1"></span><span class="sticker pink" id="sticker2"></span></div>
+<nav class="tabs" id="tabs"></nav>
+</header>
+<div class="tools">
+<div class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search"></div>
+<div class="count" id="count"></div>
+</div>
+<main class="list" id="list"></main>
+<button class="all-copy" id="allcopy"></button>
+<footer><span class="handle">@seongsutoday</span><br><span id="footline"></span></footer>
+</div>
+<div class="checker bottom"></div>
+<div class="toast" id="toast"></div>
 <script>
 // 매일 이 데이터만 교체하면 됩니다. (2026-12-25 크리스마스호)
-const ISSUE_DATE = "2026.12.25 FRI";
+const ISSUE_DATE = "2026.12.25";
+const ISSUE_TAG = {ko:"크리스마스",zh:"圣诞节",ja:"クリスマス",en:"Christmas"};
 const PLACES = [
  {
   "ko": "몬치치 해피 윈터 팝업",
@@ -171,34 +226,51 @@ const PLACES = [
  }
 ];
 const UI = {
- ko:{tab:"한국어",sub:"오늘 팝업 주소 복사하고 네이버·카카오·구글 지도로 바로 출발!",copy:"주소 복사",done:"복사됨!",naver:"네이버",kakao:"카카오",google:"구글"},
- zh:{tab:"中文",sub:"复制今日快闪地址，用 Naver·Kakao·Google 地图直接出发！",copy:"复制地址",done:"已复制!",naver:"Naver",kakao:"Kakao",google:"Google"},
- ja:{tab:"日本語",sub:"今日のポップアップ住所をコピーして、Naver・Kakao・Googleマップで出発！",copy:"住所コピー",done:"コピー済!",naver:"Naver",kakao:"Kakao",google:"Google"},
- en:{tab:"EN",sub:"Copy today's pop-up addresses and open Naver, Kakao or Google Maps!",copy:"Copy address",done:"Copied!",naver:"Naver",kakao:"Kakao",google:"Google"}
+ ko:{tab:"한국어",title:"오늘 나온 곳<br><span class='hl'>주소 모음</span>",sub:"오늘 팝업 주소 복사하고<br>네이버·카카오·구글 지도로 바로 출발!",places:n=>`주소 ${n}곳`,count:n=>`오늘 나온 곳 ${n}곳`,search:"장소 검색",copy:"주소 복사",done:"복사됨 ✓",toast:"주소가 복사됐어요",naver:"네이버",kakao:"카카오",google:"구글",all:"전체 주소 복사",empty:"검색 결과가 없어요",foot:"매일 아침 발행 · 팝업 · 이벤트 · 공짜 · 랭킹"},
+ zh:{tab:"中文",title:"今日快闪<br><span class='hl'>地址合集</span>",sub:"复制今日快闪地址<br>用 Naver·Kakao·Google 地图直接出发！",places:n=>`地址 ${n} 处`,count:n=>`今日 ${n} 处`,search:"搜索地点",copy:"复制地址",done:"已复制 ✓",toast:"地址已复制",naver:"Naver",kakao:"Kakao",google:"Google",all:"复制全部地址",empty:"没有搜索结果",foot:"每日清晨发行 · 快闪 · 活动 · 免费 · 排行"},
+ ja:{tab:"日本語",title:"今日のスポット<br><span class='hl'>住所まとめ</span>",sub:"今日のポップアップ住所をコピーして<br>Naver・Kakao・Googleマップで出発！",places:n=>`住所 ${n}件`,count:n=>`今日のスポット ${n}件`,search:"スポット検索",copy:"住所コピー",done:"コピー済 ✓",toast:"住所をコピーしました",naver:"Naver",kakao:"Kakao",google:"Google",all:"全住所コピー",empty:"検索結果がありません",foot:"毎朝発行 · ポップアップ · イベント · 無料 · ランキング"},
+ en:{tab:"English",title:"Today's spots<br><span class='hl'>address list</span>",sub:"Copy today's pop-up addresses<br>and open Naver, Kakao or Google Maps!",places:n=>`${n} addresses`,count:n=>`${n} spots today`,search:"Search spots",copy:"Copy address",done:"Copied ✓",toast:"Address copied",naver:"Naver",kakao:"Kakao",google:"Google",all:"Copy all addresses",empty:"No results",foot:"Published every morning · pop-ups · events · freebies · ranking"}
 };
-let lang = (navigator.language||"ko").slice(0,2); if(!UI[lang]) lang="en";
-const tabs=document.getElementById("tabs"), list=document.getElementById("list");
-document.getElementById("date").textContent=ISSUE_DATE;
+let lang=(navigator.language||"ko").slice(0,2);if(!UI[lang])lang="en";
+const $=id=>document.getElementById(id);
+const tabs=$("tabs"),list=$("list");
+$("date").textContent=ISSUE_DATE;
 for(const k of Object.keys(UI)){const b=document.createElement("button");b.className="tab";b.textContent=UI[k].tab;b.dataset.k=k;b.onclick=()=>{lang=k;render()};tabs.appendChild(b)}
+$("q").addEventListener("input",render);
+let toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1800)}
+async function copyText(text){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}}
 function render(){
+ const u=UI[lang];
  document.documentElement.lang=lang;
- document.getElementById("sub").textContent=UI[lang].sub;
+ $("title").innerHTML=u.title;
+ $("sub").innerHTML=u.sub;
+ $("sticker1").textContent=ISSUE_TAG[lang];
+ $("sticker2").textContent=u.places(PLACES.length);
+ $("q").placeholder=u.search;
+ $("allcopy").textContent=u.all;
+ $("footline").textContent=u.foot;
  [...tabs.children].forEach(b=>b.classList.toggle("on",b.dataset.k===lang));
+ const q=$("q").value.trim().toLowerCase();
+ const items=PLACES.map((p,i)=>({p,i})).filter(({p})=>!q||p[lang].toLowerCase().includes(q)||p.ko.toLowerCase().includes(q)||p.addr.toLowerCase().includes(q));
+ $("count").textContent=u.count(items.length);
  list.innerHTML="";
- for(const p of PLACES){
-  const q=encodeURIComponent(p.addr);
+ if(!items.length){const d=document.createElement("div");d.className="empty";d.textContent=u.empty;list.appendChild(d);return}
+ for(const {p,i} of items){
+  const enc=encodeURIComponent(p.addr);
   const card=document.createElement("div");card.className="card";
-  card.innerHTML=`<div class="name"></div><div class="addr"></div><div class="btns">
-   <button class="copy">${UI[lang].copy}</button>
-   <a target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${UI[lang].naver}</a>
-   <a target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">${UI[lang].kakao}</a>
-   <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">${UI[lang].google}</a></div>`;
+  card.innerHTML=`<div class="card-top"><div class="num">${String(i+1).padStart(2,"0")}</div><div class="name"></div></div><div class="addr"></div><div class="btns">
+   <button class="copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>${u.copy}</span></button>
+   <a class="naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${enc}">${u.naver}</a>
+   <a class="kakao" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${enc}">${u.kakao}</a>
+   <a class="google" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${enc}">${u.google}</a></div>`;
   card.querySelector(".name").textContent=p[lang];
   card.querySelector(".addr").textContent=p.addr;
   const btn=card.querySelector(".copy");
-  btn.onclick=async()=>{try{await navigator.clipboard.writeText(p.addr)}catch(e){const t=document.createElement("textarea");t.value=p.addr;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}btn.textContent=UI[lang].done;setTimeout(()=>btn.textContent=UI[lang].copy,1500)};
+  btn.onclick=async()=>{await copyText(p.addr);btn.classList.add("done");btn.querySelector("span").textContent=u.done;toast(u.toast);setTimeout(()=>{btn.classList.remove("done");btn.querySelector("span").textContent=u.copy},1600)};
   list.appendChild(card);
  }
 }
+$("allcopy").onclick=async()=>{await copyText(PLACES.map(p=>`${p[lang]} — ${p.addr}`).join("\n"));toast(UI[lang].toast)};
 render();
 </script></body></html>
