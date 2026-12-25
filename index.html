@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성수 오늘 — 오늘 팝업 주소</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#fff5f8;color:#111}
+header{padding:22px 18px 10px}h1{margin:0;font-size:28px;font-weight:900;letter-spacing:-.5px}
+.date{font-weight:800;color:#ff2e88;margin-top:4px}.sub{color:#555;font-size:14px;margin-top:6px}
+.tabs{display:flex;gap:8px;padding:12px 18px;position:sticky;top:0;background:#fff5f8;z-index:2}
+.tab{flex:1;padding:10px 0;border:2px solid #111;border-radius:999px;background:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.tab.on{background:#111;color:#fff}
+main{padding:4px 18px 36px;display:grid;gap:12px}
+.card{background:#fff;border:2px solid #111;border-radius:16px;padding:14px;box-shadow:4px 4px 0 #ffd3e4}
+.name{font-weight:900;font-size:17px}.addr{color:#444;font-size:14px;margin:5px 0 12px;word-break:keep-all}
+.btns{display:flex;gap:7px}.btns a,.btns button{flex:1;text-align:center;padding:10px 0;border-radius:10px;border:1.5px solid #111;background:#fff;color:#111;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer}
+.btns .copy{background:#ff2e88;color:#fff;border-color:#ff2e88}
+footer{text-align:center;color:#888;font-size:12px;padding:0 18px 30px}
+</style></head><body>
+<header><h1>성수 오늘</h1><div class="date" id="date"></div><div class="sub" id="sub"></div></header>
+<nav class="tabs" id="tabs"></nav><main id="list"></main>
+<footer>@seongsutoday · Seongsu Today</footer>
+<script>
+// 매일 이 데이터만 교체하면 됩니다. (2026-12-25 크리스마스호)
+const ISSUE_DATE = "2026.12.25 FRI";
+const PLACES = [
+ {
+  "ko": "몬치치 해피 윈터 팝업",
+  "zh": "Monchhichi Happy Winter(몬치치 해피 윈터)",
+  "ja": "モンチッチ ハッピーウィンター(몬치치 해피 윈터)",
+  "en": "Monchhichi Happy Winter(몬치치 해피 윈터)",
+  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
+ },
+ {
+  "ko": "피더린 블루 팝업",
+  "zh": "PYDERIN Blue(피더린 블루)",
+  "ja": "PYDERINブルー(피더린 블루)",
+  "en": "PYDERIN Blue(피더린 블루)",
+  "addr": "서울 성동구 연무장길 60 혼약국"
+ },
+ {
+  "ko": "무싱사 노래방 인증 이벤트",
+  "zh": "Musinsa K歌活动(무싱사 노래방)",
+  "ja": "ムシンサ カラオケイベント(무싱사 노래방)",
+  "en": "Musinsa Karaoke Event(무싱사 노래방)",
+  "addr": "서울 성동구 성수이로 62 무신사 메가스토어 성수 B1"
+ },
+ {
+  "ko": "예수님 생일카페",
+  "zh": "耶稣生日咖啡(예수님 생일카페)",
+  "ja": "イエス様バースデーカフェ(예수님 생일카페)",
+  "en": "Jesus Birthday Café(예수님 생일카페)",
+  "addr": "서울 성동구 아차산로5길 24-14 동원아이피"
+ },
+ {
+  "ko": "응메네코 베이커리",
+  "zh": "Unmeneko面包(응메네코 베이커리)",
+  "ja": "ウンメネコベーカリー(응메네코 베이커리)",
+  "en": "Unmeneko Bakery(응메네코 베이커리)",
+  "addr": "서울 성동구 연무장길 29-9 캣앤에프 1F"
+ },
+ {
+  "ko": "루미뚱이 메리머드 크리스마스",
+  "zh": "Rumi&Ddungi(루미뚱이)",
+  "ja": "ルミ＆トゥンイ(루미뚱이)",
+  "en": "Rumi & Ddungi(루미뚱이)",
+  "addr": "서울 성동구 연무장길 106"
+ },
+ {
+  "ko": "플라워 인 디 애쉬스",
+  "zh": "FLOWER IN THE ASHES(플라워 인 디 애쉬스)",
+  "ja": "FLOWER IN THE ASHES(플라워 인 디 애쉬스)",
+  "en": "FLOWER IN THE ASHES(플라워 인 디 애쉬스)",
+  "addr": "서울 성동구 성수이로 97 무신사 엠프티 성수"
+ },
+ {
+  "ko": "닌텐도 럭키박스",
+  "zh": "任天堂幸运盒(닌텐도 럭키박스)",
+  "ja": "任天堂ラッキーボックス(닌텐도 럭키박스)",
+  "en": "Nintendo Lucky Box(닌텐도 럭키박스)",
+  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 5F"
+ },
+ {
+  "ko": "T팩토리 오너먼트",
+  "zh": "T Factory挂饰(T팩토리 오너먼트)",
+  "ja": "Tファクトリー オーナメント(T팩토리 오너먼트)",
+  "en": "T Factory Ornaments(T팩토리 오너먼트)",
+  "addr": "서울 성동구 연무장1길 7-1 T팩토리 성수"
+ },
+ {
+  "ko": "해리포터 호그와트 특별전",
+  "zh": "哈利波特特展(해리포터 호그와트 특별전)",
+  "ja": "ハリー・ポッター特別展(해리포터 호그와트 특별전)",
+  "en": "Harry Potter Exhibition(해리포터 호그와트 특별전)",
+  "addr": "서울 성동구 서울숲2길 32-14 갤러리아포레 B2 더서울라이티움"
+ },
+ {
+  "ko": "렌즈미 어워즈 팝업",
+  "zh": "LENS ME大赏(렌즈미 어워즈)",
+  "ja": "レンズミ アワード(렌즈미 어워즈)",
+  "en": "LENS ME Awards(렌즈미 어워즈)",
+  "addr": "서울 성동구 연무장길 16-2 렌즈미 성수점 1F"
+ },
+ {
+  "ko": "디아더스테이지 × 리센느",
+  "zh": "香水快闪 × RESCENE(디아더스테이지 × 리센느)",
+  "ja": "ジ・アザーステージ × RESCENE(디아더스테이지 × 리센느)",
+  "en": "The Other Stage × RESCENE(디아더스테이지 × 리센느)",
+  "addr": "서울 성동구 연무장길 73 플레이엑스스튜디오"
+ },
+ {
+  "ko": "디즈니 스타라이트 빌리지",
+  "zh": "迪士尼Village(디즈니 빌리지)",
+  "ja": "ディズニー・ビレッジ(디즈니 빌리지)",
+  "en": "Disney Village(디즈니 빌리지)",
+  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
+ },
+ {
+  "ko": "소담상회 홀리데이 마켓",
+  "zh": "Sodam Sanghoe(소담상회)",
+  "ja": "ソダムサンフェ(소담상회)",
+  "en": "Sodam Sanghoe(소담상회)",
+  "addr": "서울 성동구 아차산로 104 3F"
+ },
+ {
+  "ko": "언더스탠드에비뉴 아트페어",
+  "zh": "Understand Avenue(언더스탠드에비뉴)",
+  "ja": "アンダースタンドアベニュー(언더스탠드에비뉴)",
+  "en": "Understand Avenue(언더스탠드에비뉴)",
+  "addr": "서울 성동구 왕십리로 63 언더스탠드에비뉴"
+ },
+ {
+  "ko": "온그리디언츠 딸기하우스",
+  "zh": "Ongredients(온그리디언츠)",
+  "ja": "オングリディエンツ(온그리디언츠)",
+  "en": "Ongredients(온그리디언츠)",
+  "addr": "서울 성동구 연무장길 65 LECT 성수"
+ },
+ {
+  "ko": "러퓸 더 기프트 호텔",
+  "zh": "LUVFUME(러퓸)",
+  "ja": "LUVFUME(러퓸)",
+  "en": "LUVFUME(러퓸)",
+  "addr": "서울 성동구 연무장길 35 STAGE35 성수"
+ },
+ {
+  "ko": "이구어퍼스트로피 × 태극당",
+  "zh": "29Apostrophe × 太极堂(이구어퍼스트로피 × 태극당)",
+  "ja": "29Apostrophe × テグクダン(이구어퍼스트로피 × 태극당)",
+  "en": "29Apostrophe × Taegukdang(이구어퍼스트로피 × 태극당)",
+  "addr": "서울 성동구 연무장길 87 무신사 뷰티 성수"
+ },
+ {
+  "ko": "산엑스 스토어 성수점",
+  "zh": "San-X(산엑스)",
+  "ja": "サンエックス(산엑스)",
+  "en": "San-X Store(산엑스)",
+  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 4F"
+ },
+ {
+  "ko": "팝콘D스퀘어 스탬프 랠리",
+  "zh": "Popcon集章(팝콘 스탬프 랠리)",
+  "ja": "ポップコン スタンプラリー(팝콘 스탬프 랠리)",
+  "en": "Popcon Stamp Rally(팝콘 스탬프 랠리)",
+  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수"
+ },
+ {
+  "ko": "모노샵 가챠",
+  "zh": "Mono Shop扭蛋(모노샵 가챠)",
+  "ja": "モノショップ ガチャ(모노샵 가챠)",
+  "en": "Mono Shop Gacha(모노샵 가챠)",
+  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 3F 모노샵"
+ }
+];
+const UI = {
+ ko:{tab:"한국어",sub:"오늘 팝업 주소 복사하고 네이버·카카오·구글 지도로 바로 출발!",copy:"주소 복사",done:"복사됨!",naver:"네이버",kakao:"카카오",google:"구글"},
+ zh:{tab:"中文",sub:"复制今日快闪地址，用 Naver·Kakao·Google 地图直接出发！",copy:"复制地址",done:"已复制!",naver:"Naver",kakao:"Kakao",google:"Google"},
+ ja:{tab:"日本語",sub:"今日のポップアップ住所をコピーして、Naver・Kakao・Googleマップで出発！",copy:"住所コピー",done:"コピー済!",naver:"Naver",kakao:"Kakao",google:"Google"},
+ en:{tab:"EN",sub:"Copy today's pop-up addresses and open Naver, Kakao or Google Maps!",copy:"Copy address",done:"Copied!",naver:"Naver",kakao:"Kakao",google:"Google"}
+};
+let lang = (navigator.language||"ko").slice(0,2); if(!UI[lang]) lang="en";
+const tabs=document.getElementById("tabs"), list=document.getElementById("list");
+document.getElementById("date").textContent=ISSUE_DATE;
+for(const k of Object.keys(UI)){const b=document.createElement("button");b.className="tab";b.textContent=UI[k].tab;b.dataset.k=k;b.onclick=()=>{lang=k;render()};tabs.appendChild(b)}
+function render(){
+ document.documentElement.lang=lang;
+ document.getElementById("sub").textContent=UI[lang].sub;
+ [...tabs.children].forEach(b=>b.classList.toggle("on",b.dataset.k===lang));
+ list.innerHTML="";
+ for(const p of PLACES){
+  const q=encodeURIComponent(p.addr);
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML=`<div class="name"></div><div class="addr"></div><div class="btns">
+   <button class="copy">${UI[lang].copy}</button>
+   <a target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${UI[lang].naver}</a>
+   <a target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">${UI[lang].kakao}</a>
+   <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">${UI[lang].google}</a></div>`;
+  card.querySelector(".name").textContent=p[lang];
+  card.querySelector(".addr").textContent=p.addr;
+  const btn=card.querySelector(".copy");
+  btn.onclick=async()=>{try{await navigator.clipboard.writeText(p.addr)}catch(e){const t=document.createElement("textarea");t.value=p.addr;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}btn.textContent=UI[lang].done;setTimeout(()=>btn.textContent=UI[lang].copy,1500)};
+  list.appendChild(card);
+ }
+}
+render();
+</script></body></html>
