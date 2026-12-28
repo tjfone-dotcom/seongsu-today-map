@@ -73,177 +73,149 @@ footer .handle{color:var(--ink);font-weight:900}
 <div class="checker bottom"></div>
 <div class="toast" id="toast"></div>
 <script>
-// 매일 이 데이터만 교체하면 됩니다. (2026-12-27 일요일호)
-const ISSUE_DATE = "2026.12.27";
-const ISSUE_TAG = {ko:"일요일",zh:"周日",ja:"日曜日",en:"Sunday"};
+// 매일 이 데이터만 교체하면 됩니다. (2026-12-28 월요일호)
+const ISSUE_DATE = "2026.12.28";
+const ISSUE_TAG = {ko:"월요일",zh:"周一",ja:"月曜日",en:"Monday"};
 const PLACES = [
  {
-  "ko": "잭커리 Energy Oasis",
-  "zh": "Jackery Energy Oasis",
-  "ja": "Jackery Energy Oasis",
-  "en": "Jackery Energy Oasis",
-  "addr": "서울 성동구 성수이로 72 플레이엑스 차봇 1F"
+  "ko": "TELECA 테레카 성수",
+  "zh": "TELECA圣水（테레카 성수）",
+  "ja": "TELECAソンス（테레카 성수）",
+  "en": "TELECA Seongsu (테레카 성수)",
+  "addr": "서울 성동구 연무장길 36 5F"
  },
  {
-  "ko": "틈결 샘플세일",
-  "zh": "TEUMGYUL样品特卖(틈결 샘플세일)",
-  "ja": "TEUMGYULサンプルセール(틈결 샘플세일)",
-  "en": "TEUMGYUL Sample Sale(틈결 샘플세일)",
-  "addr": "서울 성동구 서울숲4길 22-13 2F"
- },
- {
-  "ko": "PUBG 성수 홀리데이 드롭",
-  "zh": "PUBG圣水假日空投",
-  "ja": "PUBGソンス ホリデードロップ",
-  "en": "PUBG Seongsu Holiday Drop",
+  "ko": "PUBG 성수 홀리데이 드롭 (월요일 휴무)",
+  "zh": "PUBG圣水假日空投·周一休息（펍지 성수）",
+  "ja": "PUBGソンス ホリデードロップ・月曜休み（펍지 성수）",
+  "en": "PUBG Seongsu Holiday Drop, closed Mondays (펍지 성수)",
   "addr": "서울 성동구 왕십리로4길 5"
  },
  {
-  "ko": "디아더스테이지 × 리센느",
-  "zh": "香水快闪 × RESCENE(디아더스테이지 × 리센느)",
-  "ja": "ジ・アザーステージ × RESCENE(디아더스테이지 × 리센느)",
-  "en": "The Other Stage × RESCENE(디아더스테이지 × 리센느)",
-  "addr": "서울 성동구 연무장길 73 플레이엑스스튜디오"
+  "ko": "알레프 사진전 LOOSE LANDSCAPES (12.28 휴관)",
+  "zh": "ALEF摄影展·12.28闭馆（알레프 사진전）",
+  "ja": "ALEF写真展・12.28休館（알레프 사진전）",
+  "en": "ALEF LOOSE LANDSCAPES, closed Dec 28 (알레프 사진전)",
+  "addr": "서울 성동구 연무장17길 10 LCDC SEOUL 1F"
  },
  {
-  "ko": "소담상회 홀리데이 마켓",
-  "zh": "Sodam Sanghoe假日市集(소담상회 홀리데이 마켓)",
-  "ja": "ソダムサンフェ ホリデーマーケット(소담상회 홀리데이 마켓)",
-  "en": "Sodam Sanghoe Holiday Market(소담상회 홀리데이 마켓)",
-  "addr": "서울 성동구 아차산로 104 3F"
+  "ko": "페이블 UNFINISHED FABLE",
+  "zh": "FABLE（페이블）",
+  "ja": "FABLE（페이블）",
+  "en": "FABLE UNFINISHED FABLE (페이블)",
+  "addr": "서울 성동구 연무장17길 10 LCDC SEOUL 1F"
  },
  {
-  "ko": "올리브영 어워즈 트렌드팟",
-  "zh": "Olive Young大赏 Trend Pot(올리브영 어워즈 트렌드팟)",
-  "ja": "オリーブヤング アワード トレンドポット(올리브영 어워즈 트렌드팟)",
-  "en": "Olive Young Awards Trend Pot(올리브영 어워즈 트렌드팟)",
-  "addr": "서울 성동구 연무장7길 13 올리브영N 성수"
+  "ko": "올리브영 어워즈 트렌드파운틴",
+  "zh": "Olive Young Trend Fountain（올리브영 어워즈 트렌드파운틴）",
+  "ja": "オリーブヤング トレンドファウンテン（올리브영 어워즈 트렌드파운틴）",
+  "en": "Olive Young Awards Trend Fountain (올리브영 어워즈 트렌드파운틴)",
+  "addr": "서울 성동구 연무장7길 13 올리브영N 성수 1F"
  },
  {
-  "ko": "벨벳바니 크리스마스 팝업",
-  "zh": "Velvet Bunny圣诞快闪(벨벳바니 크리스마스 팝업)",
-  "ja": "ベルベットバニー クリスマスポップアップ(벨벳바니 크리스마스 팝업)",
-  "en": "Velvet Bunny Christmas Pop-up(벨벳바니 크리스마스 팝업)",
-  "addr": "서울 성동구 연무장길 81"
+  "ko": "언더스탠드에비뉴 아트페어",
+  "zh": "Understand Avenue艺术市集（언더스탠드에비뉴 아트페어）",
+  "ja": "アンダースタンドアベニュー アートフェア（언더스탠드에비뉴 아트페어）",
+  "en": "Understand Avenue Art Fair (언더스탠드에비뉴 아트페어)",
+  "addr": "서울 성동구 왕십리로 63 언더스탠드에비뉴"
  },
  {
-  "ko": "마리떼 홀리데이 팝업",
-  "zh": "Marithé假日快闪(마리떼 홀리데이 팝업)",
-  "ja": "マリテ ホリデーポップアップ(마리떼 홀리데이 팝업)",
-  "en": "Marithé Holiday Pop-up(마리떼 홀리데이 팝업)",
-  "addr": "서울 성동구 연무장길 20"
+  "ko": "XYZ 성수 EP.6",
+  "zh": "XYZ圣水 EP.6（XYZ 성수）",
+  "ja": "XYZソンス EP.6（XYZ 성수）",
+  "en": "XYZ Seongsu EP.6 (XYZ 성수)",
+  "addr": "서울 성동구 연무장길 37-21"
  },
  {
-  "ko": "마키키 와인 팝업",
-  "zh": "Makiki葡萄酒快闪(마키키 와인 팝업)",
-  "ja": "マキキ ワインポップアップ(마키키 와인 팝업)",
-  "en": "Makiki Wine Pop-up(마키키 와인 팝업)",
-  "addr": "서울 성동구 연무장길 31-1"
+  "ko": "몰든 샘플세일",
+  "zh": "MALDEN样品特卖（몰든 샘플세일）",
+  "ja": "MALDENサンプルセール（몰든 샘플세일）",
+  "en": "MALDEN Sample Sale (몰든 샘플세일)",
+  "addr": "서울 성동구 연무장길 17"
  },
  {
-  "ko": "닥터톤즈 Christmas in TONES",
-  "zh": "Dr. Tones Christmas in TONES(닥터톤즈)",
-  "ja": "Dr. Tones Christmas in TONES(닥터톤즈)",
-  "en": "Dr. Tones Christmas in TONES(닥터톤즈)",
-  "addr": "서울 성동구 연무장길 97"
+  "ko": "29CM 이구홈 성수 1호점",
+  "zh": "29CM Igu Home圣水1号店（이구홈 성수 1호점）",
+  "ja": "29CMイグホーム ソンス1号店（이구홈 성수 1호점）",
+  "en": "29CM Igu Home Seongsu No.1 (이구홈 성수 1호점)",
+  "addr": "서울 성동구 연무장길 57"
  },
  {
-  "ko": "무드인사이드 단독 팝업",
-  "zh": "Mood Inside快闪(무드인사이드 단독 팝업)",
-  "ja": "ムードインサイド ポップアップ(무드인사이드 단독 팝업)",
-  "en": "Mood Inside Pop-up(무드인사이드 단독 팝업)",
-  "addr": "서울 성동구 아차산로 116"
- },
- {
-  "ko": "그린블리스 팝업",
-  "zh": "Greenbliss快闪(그린블리스 팝업)",
-  "ja": "グリーンブリス ポップアップ(그린블리스 팝업)",
-  "en": "Greenbliss Pop-up(그린블리스 팝업)",
-  "addr": "서울 성동구 아차산로 72"
+  "ko": "29CM 이구홈 성수 2호점",
+  "zh": "29CM Igu Home圣水2号店（이구홈 성수 2호점）",
+  "ja": "29CMイグホーム ソンス2号店（이구홈 성수 2호점）",
+  "en": "29CM Igu Home Seongsu No.2 (이구홈 성수 2호점)",
+  "addr": "서울 성동구 연무장길 110"
  },
  {
   "ko": "피더린 블루 팝업",
-  "zh": "PYDERIN Blue快闪(피더린 블루 팝업)",
-  "ja": "PYDERINブルーポップアップ(피더린 블루 팝업)",
-  "en": "PYDERIN Blue Pop-up(피더린 블루 팝업)",
+  "zh": "PYDERIN Blue快闪（피더린 블루 팝업）",
+  "ja": "PYDERINブルーポップアップ（피더린 블루 팝업）",
+  "en": "PYDERIN Blue Pop-up (피더린 블루 팝업)",
   "addr": "서울 성동구 연무장길 60 혼약국"
  },
  {
-  "ko": "몬치치 해피 윈터 팝업",
-  "zh": "Monchhichi Happy Winter快闪(몬치치 해피 윈터 팝업)",
-  "ja": "モンチッチ ハッピーウィンター(몬치치 해피 윈터 팝업)",
-  "en": "Monchhichi Happy Winter Pop-up(몬치치 해피 윈터 팝업)",
-  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
- },
- {
   "ko": "해리포터 호그와트 특별전",
-  "zh": "哈利波特霍格沃茨特展(해리포터 호그와트 특별전)",
-  "ja": "ハリー・ポッター ホグワーツ特別展(해리포터 호그와트 특별전)",
-  "en": "Harry Potter Hogwarts Exhibition(해리포터 호그와트 특별전)",
+  "zh": "哈利波特霍格沃茨特展（해리포터 호그와트 특별전）",
+  "ja": "ハリー・ポッター ホグワーツ特別展（해리포터 호그와트 특별전）",
+  "en": "Harry Potter Hogwarts Exhibition (해리포터 호그와트 특별전)",
   "addr": "서울 성동구 서울숲2길 32-14 갤러리아포레 B2 더서울라이티움"
  },
  {
-  "ko": "기묘한 이야기 10주년 팝업",
-  "zh": "怪奇物语10周年快闪(기묘한 이야기 10주년 팝업)",
-  "ja": "ストレンジャー・シングス10周年(기묘한 이야기 10주년 팝업)",
-  "en": "Stranger Things 10th Anniversary Pop-up(기묘한 이야기 10주년 팝업)",
-  "addr": "서울 성동구 연무장5길 9-29 렉트 커먼즈 성수"
+  "ko": "몬치치 해피 윈터 팝업",
+  "zh": "Monchhichi Happy Winter（몬치치 해피 윈터 팝업）",
+  "ja": "モンチッチ ハッピーウィンター（몬치치 해피 윈터 팝업）",
+  "en": "Monchhichi Happy Winter (몬치치 해피 윈터 팝업)",
+  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
+ },
+ {
+  "ko": "디즈니 스타라이트 빌리지",
+  "zh": "迪士尼星光村（디즈니 스타라이트 빌리지）",
+  "ja": "ディズニー スターライトビレッジ（디즈니 스타라이트 빌리지）",
+  "en": "Disney Starlight Village (디즈니 스타라이트 빌리지)",
+  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
+ },
+ {
+  "ko": "도레도레 서울모찌치즈케이크",
+  "zh": "Doredore（도레도레）",
+  "ja": "ドレドレ（도레도레）",
+  "en": "Doredore Seoul Mochi Cheesecake (도레도레)",
+  "addr": "서울 성동구 성수이로 65"
+ },
+ {
+  "ko": "잭커리 Energy Oasis",
+  "zh": "Jackery Energy Oasis（잭커리）",
+  "ja": "Jackery Energy Oasis（잭커리）",
+  "en": "Jackery Energy Oasis (잭커리)",
+  "addr": "서울 성동구 성수이로 72 플레이엑스 차봇 1F"
  },
  {
   "ko": "성수 윈터 뷰티 트립",
-  "zh": "圣水冬季美妆之旅(성수 윈터 뷰티 트립)",
-  "ja": "ソンス・ウィンタービューティートリップ(성수 윈터 뷰티 트립)",
-  "en": "Seongsu Winter Beauty Trip(성수 윈터 뷰티 트립)",
+  "zh": "圣水冬季美妆之旅（성수 윈터 뷰티 트립）",
+  "ja": "ソンス・ウィンタービューティートリップ（성수 윈터 뷰티 트립）",
+  "en": "Seongsu Winter Beauty Trip (성수 윈터 뷰티 트립)",
   "addr": "서울 성동구 성수이로7가길 일대"
  },
  {
-  "ko": "렌즈미 어워즈 팝업",
-  "zh": "LENS ME大赏快闪(렌즈미 어워즈 팝업)",
-  "ja": "レンズミ アワードポップアップ(렌즈미 어워즈 팝업)",
-  "en": "LENS ME Awards Pop-up(렌즈미 어워즈 팝업)",
-  "addr": "서울 성동구 연무장길 16-2 렌즈미 성수점 1F"
- },
- {
   "ko": "온그리디언츠 딸기하우스",
-  "zh": "Ongredients草莓屋(온그리디언츠 딸기하우스)",
-  "ja": "オングリディエンツ ストロベリーハウス(온그리디언츠 딸기하우스)",
-  "en": "Ongredients Strawberry House(온그리디언츠 딸기하우스)",
+  "zh": "Ongredients草莓屋（온그리디언츠 딸기하우스）",
+  "ja": "オングリディエンツ ストロベリーハウス（온그리디언츠 딸기하우스）",
+  "en": "Ongredients Strawberry House (온그리디언츠 딸기하우스)",
   "addr": "서울 성동구 연무장길 65 LECT 성수"
  },
  {
   "ko": "러퓸 더 기프트 호텔",
-  "zh": "LUVFUME礼物酒店(러퓸 더 기프트 호텔)",
-  "ja": "LUVFUME ザ・ギフトホテル(러퓸 더 기프트 호텔)",
-  "en": "LUVFUME The Gift Hotel(러퓸 더 기프트 호텔)",
+  "zh": "LUVFUME（러퓸 더 기프트 호텔）",
+  "ja": "LUVFUME（러퓸 더 기프트 호텔）",
+  "en": "LUVFUME The Gift Hotel (러퓸 더 기프트 호텔)",
   "addr": "서울 성동구 연무장길 35 STAGE35 성수"
  },
  {
-  "ko": "조말론 홀리데이 팝업",
-  "zh": "Jo Malone假日快闪(조말론 홀리데이 팝업)",
-  "ja": "ジョー マローン ホリデーポップアップ(조말론 홀리데이 팝업)",
-  "en": "Jo Malone London Holiday Pop-up(조말론 홀리데이 팝업)",
-  "addr": "서울 성동구 연무장7길 13 올리브영N 성수 2F"
- },
- {
-  "ko": "이구어퍼스트로피 × 태극당",
-  "zh": "29Apostrophe × 太极堂(이구어퍼스트로피 × 태극당)",
-  "ja": "29Apostrophe × テグクダン(이구어퍼스트로피 × 태극당)",
-  "en": "29Apostrophe × Taegukdang(이구어퍼스트로피 × 태극당)",
-  "addr": "서울 성동구 연무장길 87 무신사 뷰티 성수"
- },
- {
   "ko": "모노샵 가챠",
-  "zh": "Mono Shop扭蛋(모노샵 가챠)",
-  "ja": "モノショップ ガチャ(모노샵 가챠)",
-  "en": "Mono Shop Gacha(모노샵 가챠)",
+  "zh": "Mono Shop扭蛋（모노샵 가챠）",
+  "ja": "モノショップ ガチャ（모노샵 가챠）",
+  "en": "Mono Shop Gacha (모노샵 가챠)",
   "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 3F 모노샵"
- },
- {
-  "ko": "팝콘D스퀘어 스탬프 랠리",
-  "zh": "Popcon D集章活动(팝콘D스퀘어 스탬프 랠리)",
-  "ja": "ポップコンD 集章ラリー(팝콘D스퀘어 스탬프 랠리)",
-  "en": "Popcon D Square Stamp Rally(팝콘D스퀘어 스탬프 랠리)",
-  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수"
  }
 ];
 const UI = {
