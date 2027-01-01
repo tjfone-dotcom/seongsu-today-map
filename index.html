@@ -73,142 +73,149 @@ footer .handle{color:var(--ink);font-weight:900}
 <div class="checker bottom"></div>
 <div class="toast" id="toast"></div>
 <script>
-// 매일 이 데이터만 교체하면 됩니다. (2027-01-01 금요일호)
-const ISSUE_DATE = "2027.01.01";
-const ISSUE_TAG = {ko:"금요일",zh:"周五",ja:"金曜日",en:"Friday"};
+// 매일 이 데이터만 교체하면 됩니다. (2027-01-02 토요일호)
+const ISSUE_DATE = "2027.01.02";
+const ISSUE_TAG = {ko:"토요일",zh:"周六",ja:"土曜日",en:"Saturday"};
 const PLACES = [
  {
-  "ko": "카미드 팝업스토어",
-  "zh": "CARMID快闪店 (카미드)",
-  "ja": "CARMIDポップアップストア (카미드)",
-  "en": "CARMID Pop-up Store (카미드)",
-  "addr": "서울 성동구 연무장길 37-21 XYZ 성수 1F"
+  "ko": "SUPER JUNIOR-D&E ODE-VENTURE PARK 팝업",
+  "zh": "SUPER JUNIOR-D&E ODE-VENTURE PARK快闪（슈퍼주니어-D&E 팝업）",
+  "ja": "SUPER JUNIOR-D&E ODE-VENTURE PARKポップアップ（슈퍼주니어-D&E 팝업）",
+  "en": "SUPER JUNIOR-D&E ODE-VENTURE PARK Pop-up (슈퍼주니어-D&E 팝업)",
+  "addr": "서울 성동구 연무장길 95 MM성수"
  },
  {
-  "ko": "코스알엑스×가나디 팝업",
-  "zh": "COSRX×Ganadi快闪 (코스알엑스×가나디)",
-  "ja": "COSRX×ガナディポップアップ (코스알엑스×가나디)",
-  "en": "COSRX × Ganadi Pop-up (코스알엑스×가나디)",
-  "addr": "서울 성동구 성수이로 108 올리브영 뷰티맨션 성수"
+  "ko": "LCDC SEOUL",
+  "zh": "LCDC SEOUL",
+  "ja": "LCDC SEOUL",
+  "en": "LCDC SEOUL",
+  "addr": "서울 성동구 연무장17길 10"
  },
  {
-  "ko": "러퓸 사주관상포토부스",
-  "zh": "LUVFUME运势拍照亭 (러퓸)",
-  "ja": "LUVFUME占いフォトブース (러퓸)",
-  "en": "LUVFUME Fortune Photo Booth (러퓸)",
-  "addr": "서울 성동구 연무장길 35 STAGE35 성수"
+  "ko": "알레프 사진전 LOOSE LANDSCAPES",
+  "zh": "Aleph摄影展 LOOSE LANDSCAPES（알레프 사진전）",
+  "ja": "アレフ写真展 LOOSE LANDSCAPES（알레프 사진전）",
+  "en": "Aleph Photo Exhibition LOOSE LANDSCAPES (알레프 사진전)",
+  "addr": "서울 성동구 연무장17길 10 LCDC SEOUL 1F"
  },
  {
-  "ko": "잭커리 Energy Oasis",
-  "zh": "Jackery Energy Oasis (잭커리)",
-  "ja": "Jackery Energy Oasis (잭커리)",
-  "en": "Jackery Energy Oasis (잭커리)",
-  "addr": "서울 성동구 성수이로 72 플레이엑스 차봇 1F"
+  "ko": "디뮤지엄 취향가옥 3",
+  "zh": "D Museum趣向家屋3（디뮤지엄 취향가옥 3）",
+  "ja": "Dミュージアム 趣向家屋3（디뮤지엄 취향가옥 3）",
+  "en": "D Museum Taste House 3 (디뮤지엄 취향가옥 3)",
+  "addr": "서울 성동구 왕십리로 83-21"
+ },
+ {
+  "ko": "T팩토리 성수",
+  "zh": "T Factory圣水（T팩토리 성수）",
+  "ja": "Tファクトリーソンス（T팩토리 성수）",
+  "en": "T Factory Seongsu (T팩토리 성수)",
+  "addr": "서울 성동구 연무장1길 7-1"
+ },
+ {
+  "ko": "성수 윈터 뷰티 트립",
+  "zh": "圣水冬季美妆之旅（성수 윈터 뷰티 트립）",
+  "ja": "ソンスウィンタービューティートリップ（성수 윈터 뷰티 트립）",
+  "en": "Seongsu Winter Beauty Trip (성수 윈터 뷰티 트립)",
+  "addr": "서울 성동구 성수이로7가길"
+ },
+ {
+  "ko": "롱샷 팝업",
+  "zh": "Longshot快闪（롱샷 팝업）",
+  "ja": "ロンショットポップアップ（롱샷 팝업）",
+  "en": "Longshot Pop-up (롱샷 팝업)",
+  "addr": "서울 성동구 성수이로 62 무신사 메가스토어 성수 B1"
  },
  {
   "ko": "청월당 달빛서원",
-  "zh": "清月堂月光书院 (청월당 달빛서원)",
-  "ja": "チョンウォルダン月光書院 (청월당 달빛서원)",
+  "zh": "清月堂月光书院（청월당 달빛서원）",
+  "ja": "チョンウォルダン 月光書院（청월당 달빛서원）",
   "en": "Cheongwoldang Moonlight Seowon (청월당 달빛서원)",
   "addr": "서울 성동구 아차산로 116 노바포탈 1~2F"
  },
  {
   "ko": "강남언니 노화전당포",
-  "zh": "江南姐姐快闪 (강남언니 노화전당포)",
-  "ja": "カンナムオンニ (강남언니 노화전당포)",
-  "en": "Gangnam Unni Pop-up (강남언니 노화전당포)",
+  "zh": "江南姐姐老化当铺（강남언니 노화전당포）",
+  "ja": "カンナムオンニ 老化質屋（강남언니 노화전당포）",
+  "en": "Gangnam Unni Aging Pawnshop (강남언니 노화전당포)",
   "addr": "서울 성동구 서울숲2길 43 무신사 스페이스 서울숲"
  },
  {
-  "ko": "LCDC SEOUL (1.1 휴무)",
-  "zh": "LCDC SEOUL (1.1闭馆)",
-  "ja": "LCDC SEOUL (1.1休館)",
-  "en": "LCDC SEOUL (closed Jan 1)",
-  "addr": "서울 성동구 연무장17길 10"
+  "ko": "이구어퍼스트로피×태극당 팝업",
+  "zh": "29Apostrophe×太极堂快闪（이구어퍼스트로피×태극당）",
+  "ja": "29Apostrophe×太極堂ポップアップ（이구어퍼스트로피×태극당）",
+  "en": "29Apostrophe × Taegeukdang Pop-up (이구어퍼스트로피×태극당)",
+  "addr": "서울 성동구 연무장길 87 무신사 뷰티 성수"
  },
  {
-  "ko": "디뮤지엄 취향가옥 3 (1.1 휴관)",
-  "zh": "D Museum趣向家屋3 (디뮤지엄, 1.1闭馆)",
-  "ja": "Dミュージアム趣向家屋3 (디뮤지엄, 1.1休館)",
-  "en": "D Museum Taste House 3 (디뮤지엄, closed Jan 1)",
-  "addr": "서울 성동구 왕십리로 83-21"
+  "ko": "이토 준지×산리오×나이스고스트클럽 팝업",
+  "zh": "伊藤润二×三丽鸥×Nice Ghost Club快闪（이토 준지×산리오）",
+  "ja": "伊藤潤二×サンリオ×ナイスゴーストクラブ（이토 준지×산리오）",
+  "en": "Junji Ito × Sanrio × Nice Ghost Club Pop-up (이토 준지×산리오)",
+  "addr": "서울 성동구 성수이로7길 38"
  },
  {
-  "ko": "T팩토리 성수 (1.1 휴관)",
-  "zh": "T Factory圣水 (T팩토리, 1.1闭馆)",
-  "ja": "Tファクトリーソンス (T팩토리, 1.1休館)",
-  "en": "T Factory Seongsu (T팩토리, closed Jan 1)",
-  "addr": "서울 성동구 연무장1길 7-1"
+  "ko": "코스알엑스×가나디 팝업",
+  "zh": "COSRX×Ganadi快闪（코스알엑스×가나디）",
+  "ja": "COSRX×ガナディポップアップ（코스알엑스×가나디）",
+  "en": "COSRX × Ganadi Pop-up (코스알엑스×가나디)",
+  "addr": "서울 성동구 성수이로 108 올리브영 뷰티맨션 성수"
+ },
+ {
+  "ko": "몬치치 해피 윈터 팝업",
+  "zh": "Monchhichi Happy Winter快闪（몬치치 해피 윈터）",
+  "ja": "モンチッチ ハッピーウィンター（몬치치 해피 윈터）",
+  "en": "Monchhichi Happy Winter Pop-up (몬치치 해피 윈터)",
+  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
  },
  {
   "ko": "올리브영×해리포터 팝업",
-  "zh": "Olive Young×哈利波特 (올리브영×해리포터)",
-  "ja": "オリーブヤング×ハリー・ポッター (올리브영×해리포터)",
-  "en": "Olive Young × Harry Potter (올리브영×해리포터)",
+  "zh": "Olive Young×哈利波特快闪（올리브영×해리포터）",
+  "ja": "オリーブヤング×ハリー・ポッターポップアップ（올리브영×해리포터）",
+  "en": "Olive Young × Harry Potter Pop-up (올리브영×해리포터)",
   "addr": "서울 성동구 연무장7길 13 올리브영N 성수 1F"
  },
  {
   "ko": "바이오던스 해리포터 팝업",
-  "zh": "BIODANCE哈利波特快闪 (바이오던스)",
-  "ja": "BIODANCEハリー・ポッターポップアップ (바이오던스)",
-  "en": "BIODANCE Harry Potter Pop-up (바이오던스)",
+  "zh": "BIODANCE哈利波特快闪（바이오던스 해리포터）",
+  "ja": "BIODANCE ハリー・ポッターポップアップ（바이오던스 해리포터）",
+  "en": "BIODANCE Harry Potter Pop-up (바이오던스 해리포터)",
   "addr": "서울 성동구 성수이로 108 올리브영 뷰티맨션 성수"
  },
  {
   "ko": "디즈니 스타라이트 빌리지",
-  "zh": "迪士尼星光村 (디즈니)",
-  "ja": "ディズニースターライトビレッジ (디즈니)",
-  "en": "Disney Starlight Village (디즈니)",
+  "zh": "迪士尼星光村（디즈니 스타라이트 빌리지）",
+  "ja": "ディズニー スターライトビレッジ（디즈니 스타라이트 빌리지）",
+  "en": "Disney Starlight Village (디즈니 스타라이트 빌리지)",
   "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
- },
- {
-  "ko": "몬치치 해피 윈터 팝업",
-  "zh": "Monchhichi Happy Winter (몬치치)",
-  "ja": "モンチッチハッピーウィンター (몬치치)",
-  "en": "Monchhichi Happy Winter (몬치치)",
-  "addr": "서울 성동구 연무장15길 11 에스팩토리 D동 1F"
- },
- {
-  "ko": "AMPERS&ONE 팝업",
-  "zh": "AMPERS&ONE快闪",
-  "ja": "AMPERS&ONEポップアップ",
-  "en": "AMPERS&ONE Pop-up",
-  "addr": "서울 성동구 연무장7길 13 올리브영N 성수"
  },
  {
   "ko": "닌텐도 게임 캐릭터 팝업",
-  "zh": "任天堂游戏角色快闪 (닌텐도)",
-  "ja": "任天堂ゲームキャラクターポップアップ (닌텐도)",
-  "en": "Nintendo Game Character Pop-up (닌텐도)",
+  "zh": "任天堂游戏角色快闪（닌텐도 게임 캐릭터 팝업）",
+  "ja": "任天堂ゲームキャラクターポップアップ（닌텐도 게임 캐릭터 팝업）",
+  "en": "Nintendo Game Character Pop-up (닌텐도 게임 캐릭터 팝업)",
   "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 5F"
  },
  {
   "ko": "온그리디언츠 딸기하우스",
-  "zh": "Ongredients草莓屋 (온그리디언츠)",
-  "ja": "オングリディエンツストロベリーハウス (온그리디언츠)",
-  "en": "Ongredients Strawberry House (온그리디언츠)",
+  "zh": "Ongredients草莓屋（온그리디언츠 딸기하우스）",
+  "ja": "オングリディエンツ ストロベリーハウス（온그리디언츠 딸기하우스）",
+  "en": "Ongredients Strawberry House (온그리디언츠 딸기하우스)",
   "addr": "서울 성동구 연무장길 65 LECT 성수"
  },
  {
   "ko": "버츠비 BEE THE BALM 팝업",
-  "zh": "Burt's Bees BEE THE BALM (버츠비)",
-  "ja": "Burt's Bees BEE THE BALM (버츠비)",
-  "en": "Burt's Bees BEE THE BALM (버츠비)",
+  "zh": "Burt's Bees BEE THE BALM快闪（버츠비 팝업）",
+  "ja": "Burt's Bees BEE THE BALMポップアップ（버츠비 팝업）",
+  "en": "Burt's Bees BEE THE BALM Pop-up (버츠비 팝업)",
   "addr": "서울 성동구 연무장길 81 무신사 뷰티 스페이스 1 1F"
  },
  {
-  "ko": "모노샵 가챠",
-  "zh": "Mono Shop扭蛋 (모노샵 가챠)",
-  "ja": "モノショップガチャ (모노샵 가챠)",
-  "en": "Mono Shop Gacha (모노샵 가챠)",
-  "addr": "서울 성동구 연무장길 37-29 팝콘D스퀘어 성수 3F 모노샵"
- },
- {
-  "ko": "도레도레 서울모찌치즈케이크",
-  "zh": "Doredore首尔麻薯芝士蛋糕 (도레도레)",
-  "ja": "ドレドレソウルモチチーズケーキ (도레도레)",
-  "en": "Doredore Seoul Mochi Cheesecake (도레도레)",
-  "addr": "서울 성동구 성수이로 65"
+  "ko": "러퓸 더 기프트 호텔·사주관상포토부스",
+  "zh": "LUVFUME THE GIFT HOTEL（러퓸 더 기프트 호텔）",
+  "ja": "LUVFUME THE GIFT HOTEL（러퓸 더 기프트 호텔）",
+  "en": "LUVFUME The Gift Hotel (러퓸 더 기프트 호텔)",
+  "addr": "서울 성동구 연무장길 35 STAGE35 성수"
  }
 ];
 const UI = {
